@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>DIU Smart Parking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#17243a",
+            muted: "#77849a",
+            brand: "#326bdf",
+            mint: "#20a879",
+            canvas: "#f5f7fb"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 12px 40px rgba(34, 55, 93, 0.07)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "DM Sans", sans-serif; }
+    h1, h2, h3, .brand-font { font-family: "Manrope", sans-serif; }
+    .slot { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .slot:hover { transform: translateY(-2px); }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #dce3ee; border-radius: 999px; }
+    .fade-in { animation: fade-in .25s ease-out; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-ink antialiased">
+  <main id="app"></main>
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-3 rounded-xl bg-ink px-4 py-3 text-sm font-medium text-white opacity-0 shadow-soft transition duration-200" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
